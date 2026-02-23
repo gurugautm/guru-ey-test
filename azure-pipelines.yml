@@ -22,17 +22,20 @@ steps:
     command: 'login'
 
 - task: aquasecScanner@4
-  displayName: "Aqua Scan multi-arch image"
   inputs:
-    image: "$(acrName)/$(imageName):$(Build.BuildId)"
-    scanType: 'registry'
+    image: "ey-test/guru:1.0.1"
+    scanType: 'hosted'
     containerRuntime: 'docker'
-    scanner: 'registry.aquasec.com/scanner:2022.4.818'
+    register: true
+    hideBase: false
+    showNegligible: false
+    windowsScannerVersion: '2022.4.860'
+    scanner: 'registry.aquasec.com/scanner:2022.4.860'
+    registry: 'gg-jfrog'
     connection: 'guru-host'
-    arguments: "--cache-dir $(trivyCache)"
+
 
 # 5. Save image info for release pipeline
 - script: |
     echo "{\"image\":\"$(acrName)/$(imageName):$(Build.BuildId)\"}" > $(Pipeline.Workspace)/image-tags.json
   displayName: "Create image-tags JSON"
-
