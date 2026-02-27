@@ -24,8 +24,8 @@ steps:
 - task: aquasecScanner@4
   inputs:
     image: "ey-test/guru:1.0.1"
-    scanType: 'hosted'
-    containerRuntime: 'docker'
+   # scanType: 'hosted'
+   # containerRuntime: 'docker'
     register: true
     hideBase: false
     showNegligible: false
