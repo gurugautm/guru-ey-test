@@ -39,3 +39,4 @@ steps:
 - script: |
     echo "{\"image\":\"$(acrName)/$(imageName):$(Build.BuildId)\"}" > $(Pipeline.Workspace)/image-tags.json
   displayName: "Create image-tags JSON"
+
